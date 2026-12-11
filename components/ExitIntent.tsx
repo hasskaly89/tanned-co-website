@@ -167,8 +167,10 @@ export default function ExitIntent() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("loading");
+    // The API splits `name` back into first and last for the CRM and the sheet.
     const result = await submitClaim({
       ...form,
+      name: `${form.name.trim()} ${form.lastName.trim()}`.trim(),
       submissionId: submissionId.current,
       location: "Exit Intent Popup",
       form: "offer_popup",
@@ -229,7 +231,7 @@ export default function ExitIntent() {
             <p className="eyebrow mb-3">First time at Tanned Co.?</p>
             <h2 id="offer-title" className="display-md mb-3">Get {FIRST_TIMER_OFFER.headline}.</h2>
             <p className="text-body leading-relaxed mb-6">
-              Enter your first name and mobile and we&apos;ll text you a code to use at checkout. {FIRST_TIMER_OFFER.terms}
+              Enter your name and mobile and we&apos;ll text you a code to use at checkout. {FIRST_TIMER_OFFER.terms}
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-3.5">

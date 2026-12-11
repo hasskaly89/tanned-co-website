@@ -81,8 +81,8 @@ export async function POST(req: Request) {
   const offerKey: Offer = field(body, "offer", 40) === "bf_glowtrio" ? "bf_glowtrio" : "first_visit_10";
   const offer = OFFERS[offerKey];
 
-  // Email is optional: the offer popup asks for first name and mobile only (pending Hass
-  // confirmation); the studio-page offer form still sends an email. The SMS code goes to the mobile.
+  // Email is optional: the offer popup asks for first name, last name and mobile; the
+  // studio-page offer form still sends an email. The SMS code goes to the mobile.
   if (!name || !rawPhone) {
     return NextResponse.json({ error: "Please fill in your name and mobile number." }, { status: 400 });
   }

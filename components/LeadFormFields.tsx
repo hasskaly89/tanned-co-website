@@ -5,6 +5,8 @@ import { MARKETING_CONSENT_TEXT } from "@/lib/consent";
 
 export type LeadFormState = {
   name: string;
+  /** Only the short variant (offer popup) collects this; the full form uses one name field. */
+  lastName: string;
   email: string;
   phone: string;
   marketingConsent: boolean;
@@ -13,6 +15,7 @@ export type LeadFormState = {
 
 export const EMPTY_LEAD_FORM: LeadFormState = {
   name: "",
+  lastName: "",
   email: "",
   phone: "",
   marketingConsent: false,
@@ -31,7 +34,7 @@ export default function LeadFormFields({
   form: LeadFormState;
   setForm: (f: LeadFormState) => void;
   tone: "dark" | "light";
-  /** "short" = first name + mobile only (offer popup, pending Hass confirmation). */
+  /** "short" = first name, last name and mobile, no email (offer popup). */
   variant?: "full" | "short";
 }) {
   const short = variant === "short";
@@ -43,11 +46,28 @@ export default function LeadFormFields({
 
   return (
     <>
-      <div>
-        <label htmlFor={`${idPrefix}-name`} className={label}>{short ? "First name" : "Full name"}</label>
-        <input id={`${idPrefix}-name`} type="text" autoComplete={short ? "given-name" : "name"} required maxLength={100}
-          value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={input} />
-      </div>
+      {short ? (
+        // Side by side so the popup stays one field tall. GymMaster matches on the mobile,
+        // but a surname makes the lead usable in the CRM and on the phone.
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label htmlFor={`${idPrefix}-name`} className={label}>First name</label>
+            <input id={`${idPrefix}-name`} type="text" autoComplete="given-name" required maxLength={60}
+              value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={input} />
+          </div>
+          <div>
+            <label htmlFor={`${idPrefix}-last-name`} className={label}>Last name</label>
+            <input id={`${idPrefix}-last-name`} type="text" autoComplete="family-name" required maxLength={60}
+              value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} className={input} />
+          </div>
+        </div>
+      ) : (
+        <div>
+          <label htmlFor={`${idPrefix}-name`} className={label}>Full name</label>
+          <input id={`${idPrefix}-name`} type="text" autoComplete="name" required maxLength={100}
+            value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={input} />
+        </div>
+      )}
       {!short && (
         <div>
           <label htmlFor={`${idPrefix}-email`} className={label}>Email</label>
