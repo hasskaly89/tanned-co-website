@@ -59,7 +59,8 @@ export default function Navbar({ activePath = "/" }: { activePath?: string }) {
         <div className="hidden lg:flex items-center">
           <Link
             href="/book-now"
-            onClick={() => trackEvent("book_now_click", { source: "navbar_desktop" })}
+            // Goes to our own /book-now, not to GymMaster: intent, not a departure.
+            onClick={() => trackEvent("book_now_click", { source: "navbar_desktop", handoff: false })}
             className="btn btn-dark !px-6 !py-3 !text-sm"
           >
             Book now
@@ -96,7 +97,7 @@ export default function Navbar({ activePath = "/" }: { activePath?: string }) {
             href="/book-now"
             onClick={() => {
               setMenuOpen(false);
-              trackEvent("book_now_click", { source: "navbar_mobile_menu" });
+              trackEvent("book_now_click", { source: "navbar_mobile_menu", handoff: false });
             }}
             className="btn btn-dark mt-6"
           >
