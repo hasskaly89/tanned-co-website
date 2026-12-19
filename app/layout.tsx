@@ -13,7 +13,7 @@ import PromoModal from "@/components/PromoModal";
 import { ANNOUNCEMENT } from "@/lib/site";
 import { BF_GLOW_TRIO, announcementHeadScript } from "@/lib/promos/black-friday-glow-trio";
 import { IS_PREVIEW, isPreviewRequest } from "@/lib/preview";
-import { GA_ID } from "@/lib/analytics";
+import { GA_ID, BOOKING_HOST } from "@/lib/analytics";
 import { SITE_URL } from "@/lib/locations";
 import JsonLd from "@/components/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
@@ -109,7 +109,21 @@ export default function RootLayout({
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', '${GA_ID}', { send_page_view: false });
+              gtag('config', '${GA_ID}', {
+                send_page_view: false,
+                // Bookings complete on GymMaster, a separate domain. Without this,
+                // every visitor who goes to book and comes back starts a second
+                // session credited to gymmasteronline.com as the referrer, which
+                // both inflates session counts and overwrites the real source.
+                // gtag decorates links to the domains below with _gl so the client
+                // id carries across. This only takes effect on the GymMaster side
+                // once that portal also loads this same measurement id; see
+                // docs/analytics/booking-tracking.md.
+                linker: {
+                  domains: ['${BOOKING_HOST}', 'tannedco.com.au', 'www.tannedco.com.au'],
+                  accept_incoming: true,
+                },
+              });
             `}
           </Script>
         </>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackBookingHandoff } from "@/lib/analytics";
 import { CASUAL, GLOW_CLUB, GLOW_CLUB_PER_TAN_UNDER, TEN_PACK, formatAud, PRICE_TEXT } from "@/lib/pricing";
 import { GLOW_CLUB_SIGNUP_URL } from "@/lib/locations";
 import { GLOW_KEY_TITLE } from "@/lib/site";
@@ -110,7 +110,11 @@ export default function PricingPlans({
             href={GLOW_CLUB_SIGNUP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent("glow_club_join_click", { source, plan: "membership" })}
+            onClick={() => {
+              trackEvent("glow_club_join_click", { source, plan: "membership", handoff: true });
+              // Membership covers all 5 studios, so no location_slug.
+              trackBookingHandoff({ source, plan: "membership", destination: GLOW_CLUB_SIGNUP_URL });
+            }}
             className="btn btn-light w-full"
           >
             Join Glow Club
