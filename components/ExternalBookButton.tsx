@@ -1,6 +1,12 @@
 "use client";
 
-import { trackEvent, trackBookingHandoff, isBookingUrl, planLabel } from "@/lib/analytics";
+import {
+  trackEvent,
+  trackBookingHandoff,
+  isBookingUrl,
+  planLabel,
+  destinationLabel,
+} from "@/lib/analytics";
 
 /**
  * Button that links to the external GymMaster booking portal and fires a
@@ -34,7 +40,16 @@ export default function ExternalBookButton({
       onClick={() => {
         const handoff = isBookingUrl(href);
         const plan = typeof extraParams?.plan === "string" ? planLabel(extraParams.plan) : undefined;
-        trackEvent(eventName, { source, destination: href, handoff, ...extraParams, ...(plan ? { plan } : {}) });
+        // `handoff` last: it is derived from the href and a caller must not be
+        // able to contradict it through extraParams, since the branch below
+        // uses the derived value either way.
+        trackEvent(eventName, {
+          source,
+          ...extraParams,
+          ...(plan ? { plan } : {}),
+          destination: destinationLabel(href),
+          handoff,
+        });
         if (handoff) {
           trackBookingHandoff({
             source,

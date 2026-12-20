@@ -49,12 +49,39 @@ export function trackPageView(url: string, title?: string): void {
  */
 export const BOOKING_HOST = "tannedco.gymmasteronline.com";
 
+/**
+ * Base for resolving a relative href. Only ever used to give `new URL()` a base
+ * so site-relative hrefs parse; the value never reaches GA4. Deliberately a
+ * local constant rather than an import of SITE_URL from lib/locations, which
+ * would pull the whole studio data array into every bundle that touches
+ * analytics, the root layout included.
+ */
+const URL_BASE = "https://www.tannedco.com.au";
+
 /** True when a link sends the visitor to the GymMaster booking portal. */
 export function isBookingUrl(href: string): boolean {
   try {
-    return new URL(href, "https://www.tannedco.com.au").hostname === BOOKING_HOST;
+    return new URL(href, URL_BASE).hostname === BOOKING_HOST;
   } catch {
     return false;
+  }
+}
+
+/**
+ * Path and query of a link, for the `destination` param.
+ *
+ * GA4 truncates an event parameter value at 100 characters, silently. The
+ * 10 pack booking URLs are already 99, so a three digit companyid
+ * ("?companyid=100") or any extra query param would tip them over and GA4
+ * would cut the end off without reporting it. Handoffs all go to one host, so
+ * the origin carries no information worth the 36 characters it costs.
+ */
+export function destinationLabel(href: string): string {
+  try {
+    const url = new URL(href, URL_BASE);
+    return url.pathname + url.search + url.hash;
+  } catch {
+    return href;
   }
 }
 
@@ -97,7 +124,12 @@ export function trackBookingHandoff(params: {
   plan?: string;
   /** Studio slug, e.g. "edensor-park". Required for per-studio reporting. */
   location_slug?: string;
+  /** Full href. Sent as path and query only, see destinationLabel. */
   destination: string;
 }): void {
-  trackEvent("booking_handoff", { ...params, plan: planLabel(params.plan) });
+  trackEvent("booking_handoff", {
+    ...params,
+    plan: planLabel(params.plan),
+    destination: destinationLabel(params.destination),
+  });
 }

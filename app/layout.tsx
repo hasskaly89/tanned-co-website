@@ -104,6 +104,16 @@ export default function RootLayout({
             src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
             strategy="afterInteractive"
           />
+          {/* `linker` below: bookings complete on GymMaster, a separate domain. Without it,
+              every visitor who goes to book and comes back starts a second session credited to
+              gymmasteronline.com as the referrer, which both inflates session counts and
+              overwrites the real source. gtag decorates links to the listed domains with _gl so
+              the client id carries across. This only takes effect on the GymMaster side once
+              that portal also loads this same measurement id; see
+              docs/analytics/booking-tracking.md.
+
+              Keep this comment out here, not inside the script string below: a `//` comment in
+              there would comment out the rest of the config if the markup is ever minified. */}
           <Script id="google-analytics" strategy="afterInteractive">
             {`
               window.dataLayer = window.dataLayer || [];
@@ -111,14 +121,6 @@ export default function RootLayout({
               gtag('js', new Date());
               gtag('config', '${GA_ID}', {
                 send_page_view: false,
-                // Bookings complete on GymMaster, a separate domain. Without this,
-                // every visitor who goes to book and comes back starts a second
-                // session credited to gymmasteronline.com as the referrer, which
-                // both inflates session counts and overwrites the real source.
-                // gtag decorates links to the domains below with _gl so the client
-                // id carries across. This only takes effect on the GymMaster side
-                // once that portal also loads this same measurement id; see
-                // docs/analytics/booking-tracking.md.
                 linker: {
                   domains: ['${BOOKING_HOST}', 'tannedco.com.au', 'www.tannedco.com.au'],
                   accept_incoming: true,

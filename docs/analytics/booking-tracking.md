@@ -17,7 +17,7 @@ as the best available proxy for a booking, never as a booking.
 
 | Event | Fires when | Always carries |
 |---|---|---|
-| `booking_handoff` | The visitor actually leaves for GymMaster to book or buy. **This is the one to watch.** | `source`, `plan`, `destination`, and `location_slug` for anything studio specific |
+| `booking_handoff` | The visitor actually leaves for GymMaster to book or buy. **This is the one to watch.** | `source`, `plan`, `destination` (path and query only, GA4 cuts a parameter off at 100 characters), and `location_slug` for anything studio specific |
 | `book_now_click` | Any Book CTA is clicked, including ones that only move around our own site | `source`, `handoff: true \| false` |
 | `glow_club_join_click` | A Glow Club join button is clicked | `source`, `plan: "membership"`, `handoff: true` |
 
