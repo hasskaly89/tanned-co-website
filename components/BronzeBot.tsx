@@ -9,6 +9,19 @@ const CHAT_TITLE = "Tanned Co. chat";
 // key press, or for the browser to go idle a few seconds after load, whichever is first.
 const IDLE_DELAY_MS = 6000;
 const INTERACTION_EVENTS = ["scroll", "pointerdown", "touchstart", "keydown"] as const;
+const BUBBLE_STYLE_ID = "tannedco-bot-offset";
+/**
+ * The closed bubble is fixed to the bottom right corner, where on phones it sits on top of
+ * the sticky Book bar (components/MobileCTA.tsx) and swallows taps on its right-hand end.
+ * It lives in the embed's shadow root, so a stylesheet in globals.css cannot reach it and
+ * the rule has to be injected here. --cta-h inherits through the shadow boundary.
+ * Only the closed bubble and the loading spinner move: the open panel keeps bottom 0.
+ */
+const BUBBLE_CSS = `@media (max-width: 767px){
+  .is-zpopup__closed, .is-zpopup__spinner {
+    bottom: calc(var(--cta-h, 76px) + env(safe-area-inset-bottom, 0px) + 12px) !important;
+  }
+}`;
 
 export default function BronzeBot() {
   useEffect(() => {
@@ -27,6 +40,12 @@ export default function BronzeBot() {
         el?.shadowRoot?.querySelector<HTMLIFrameElement>("iframe") ??
         null;
       if (frame && frame.title !== CHAT_TITLE) frame.title = CHAT_TITLE;
+      if (el?.shadowRoot && !el.shadowRoot.getElementById(BUBBLE_STYLE_ID)) {
+        const style = document.createElement("style");
+        style.id = BUBBLE_STYLE_ID;
+        style.textContent = BUBBLE_CSS;
+        el.shadowRoot.appendChild(style);
+      }
       return !!frame;
     };
 

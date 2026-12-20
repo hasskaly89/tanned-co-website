@@ -27,12 +27,14 @@ export default function MobileCTA() {
         </a>
       ) : pathname === "/book-now" ? (
         // Already on Book now: jump to the studio picker instead of reloading the page.
+        // The label says so, because the page's own Book button sits right there
+        // greyed out until a studio is picked, and two identical labels read as broken.
         <a
           href="#choose-studio"
           onClick={() => trackEvent("book_now_click", { source: "mobile_sticky_cta", target: "choose_studio" })}
           className="btn btn-dark w-full !py-4"
         >
-          {PRICE_TEXT.bookTan}
+          Choose a studio
         </a>
       ) : (
         <Link

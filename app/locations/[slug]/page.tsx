@@ -108,7 +108,12 @@ export default async function LocationPage({
         >
           Book a tan, {formatAud(CASUAL.price)}
         </ExternalBookButton>
-        <a href="#claim" className="btn btn-outline-light">First timer? Get {FIRST_TIMER_OFFER.headline}</a>
+        {/* Phones get the short label so this stays on one line and reads as the
+            quieter of the two. Desktop has the room for the full offer. */}
+        <a href="#claim" className="btn btn-outline-light">
+          <span className="sm:hidden">First timer? {FIRST_TIMER_OFFER.short}</span>
+          <span className="max-sm:hidden">First timer? Get {FIRST_TIMER_OFFER.headline}</span>
+        </a>
       </PageHero>
 
       {/* PROOF BAR */}

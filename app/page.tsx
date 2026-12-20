@@ -65,10 +65,12 @@ export default function Home() {
             {/* Goes to the studio picker, which books the chosen studio's casual tan */}
             {/* Desktop only: phones use the always-visible sticky Book bar */}
             <Link href="/book-now" className="btn btn-light max-md:hidden">Book a tan, {formatAud(CASUAL.price)}</Link>
+            {/* inline-flex with a 44px minimum gives the thumb a full-size target
+                without changing how the link looks. */}
             {HERO_OFFER_LINK && (
               <OfferButton
                 source="home_hero"
-                className="text-sm font-medium text-white/90 underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white transition-colors cursor-pointer"
+                className="inline-flex items-center min-h-[44px] text-sm font-medium text-white/90 underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white transition-colors cursor-pointer"
               >
                 First visit? {FIRST_TIMER_OFFER.headline}
               </OfferButton>

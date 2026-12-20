@@ -146,6 +146,15 @@ body {
 @media (max-width: 767px) {
   :root {
     --cta-h: 76px;
+    /* Phones: the franchise strip is hidden (below), so the strip takes no height.
+       html.promo-on and html.announce-off both win on specificity and set their own. */
+    --banner-h: 0px;
+  }
+  /* A customer on a phone has 812px to work with and the franchise pitch is for a
+     different audience, so it keeps its desktop slot and the footer link only. A
+     customer offer (the promo strip) is the right audience and still shows. */
+  .announce-franchise {
+    display: none;
   }
   html.is-preview {
     --ribbon-h: 18px;

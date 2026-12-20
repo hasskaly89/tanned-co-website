@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { trackEvent } from "@/lib/analytics";
+import { CONTACT } from "@/lib/site";
+import { PhoneIcon } from "@/components/Icons";
 
 const navLinks = [
   { label: "How it works", href: "/how-it-works" },
@@ -102,6 +104,21 @@ export default function Navbar({ activePath = "/" }: { activePath?: string }) {
           >
             Book now
           </Link>
+          {/* Tap to call. The number was footer-only, which is a long scroll for
+              someone on a phone who wants to ask before they book. */}
+          <a
+            href={CONTACT.phoneHref}
+            onClick={() => {
+              setMenuOpen(false);
+              trackEvent("phone_click", { source: "navbar_mobile_menu" });
+            }}
+            className="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 min-h-[44px] text-body hover:text-ink transition-colors"
+          >
+            <PhoneIcon className="w-4 h-4 shrink-0 text-bronze-text" />
+            <span className="font-medium whitespace-nowrap">{CONTACT.phone}</span>
+            {/* Drops to its own line rather than breaking the number up on a 320px screen. */}
+            <span className="text-muted text-sm whitespace-nowrap">{CONTACT.supportHours}</span>
+          </a>
         </div>
       )}
     </nav>

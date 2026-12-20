@@ -8,6 +8,11 @@ export const MARKETING_CONSENT_TEXT =
 
 export const FIRST_TIMER_OFFER = {
   headline: "10% off your first casual tan",
+  /**
+   * Phone-width label. The full headline wraps a hero button onto two lines, which
+   * leaves the secondary offer wider than the primary Book button beside it.
+   */
+  short: "10% off",
   // Expiry, single use and stacking with other offers: pending Hass, do not add yet.
   terms: "New customers only. One per person. Casual tans only.",
 } as const;

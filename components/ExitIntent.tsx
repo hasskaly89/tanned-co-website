@@ -230,8 +230,10 @@ export default function ExitIntent() {
           <>
             <p className="eyebrow mb-3">First time at Tanned Co.?</p>
             <h2 id="offer-title" className="display-md mb-3">Get {FIRST_TIMER_OFFER.headline}.</h2>
+            {/* One line above the fields. The terms still show, below the button,
+                so the popup opens on the offer rather than on its conditions. */}
             <p className="text-body leading-relaxed mb-6">
-              Enter your name and mobile and we&apos;ll text you a code to use at checkout. {FIRST_TIMER_OFFER.terms}
+              We&apos;ll text you a code to use at checkout.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-3.5">
@@ -239,6 +241,7 @@ export default function ExitIntent() {
               <button type="submit" disabled={status === "loading" || IS_PREVIEW} className="btn btn-dark w-full !py-4">
                 {status === "loading" ? "Sending..." : "Text me my code"}
               </button>
+              <p className="text-muted text-xs text-center">{FIRST_TIMER_OFFER.terms}</p>
               {IS_PREVIEW && <p className="text-muted text-xs text-center">{PREVIEW_FORM_MESSAGE}</p>}
               {status === "error" && (
                 <p role="alert" className="text-red-700 text-sm text-center">{error}</p>
