@@ -3,7 +3,7 @@
 import { PRICE_TEXT } from "@/lib/pricing";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackBookingHandoff } from "@/lib/analytics";
 import { LOCATIONS, bookingUrlFor } from "@/lib/locations";
 
 export default function MobileCTA() {
@@ -20,7 +20,11 @@ export default function MobileCTA() {
           href={bookingUrlFor(studio, "casual")}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackEvent("book_now_click", { source: "mobile_sticky_cta", plan: "casual", location_slug: studio.slug })}
+          onClick={() => {
+            const destination = bookingUrlFor(studio, "casual");
+            trackEvent("book_now_click", { source: "mobile_sticky_cta", plan: "casual", location_slug: studio.slug, handoff: true });
+            trackBookingHandoff({ source: "mobile_sticky_cta", plan: "casual", location_slug: studio.slug, destination });
+          }}
           className="btn btn-dark w-full !py-4"
         >
           Book {studio.shortName}
@@ -29,7 +33,7 @@ export default function MobileCTA() {
         // Already on Book now: jump to the studio picker instead of reloading the page.
         <a
           href="#choose-studio"
-          onClick={() => trackEvent("book_now_click", { source: "mobile_sticky_cta", target: "choose_studio" })}
+          onClick={() => trackEvent("book_now_click", { source: "mobile_sticky_cta", target: "choose_studio", handoff: false })}
           className="btn btn-dark w-full !py-4"
         >
           {PRICE_TEXT.bookTan}
@@ -37,7 +41,7 @@ export default function MobileCTA() {
       ) : (
         <Link
           href="/book-now"
-          onClick={() => trackEvent("book_now_click", { source: "mobile_sticky_cta" })}
+          onClick={() => trackEvent("book_now_click", { source: "mobile_sticky_cta", handoff: false })}
           className="btn btn-dark w-full !py-4"
         >
           {PRICE_TEXT.bookTan}

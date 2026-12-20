@@ -1,7 +1,7 @@
 "use client";
 
 import { GLOW_KEY, GLOW_KEY_TITLE, GLOW_CLUB_ENTRY_FAQ } from "@/lib/site";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackBookingHandoff } from "@/lib/analytics";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TrustBadges from "@/components/TrustBadges";
@@ -63,7 +63,11 @@ function JoinButton({ source, className }: { source: string; className: string }
       href={GLOW_CLUB_SIGNUP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackEvent("glow_club_join_click", { source, plan: "membership" })}
+      onClick={() => {
+        trackEvent("glow_club_join_click", { source, plan: "membership", handoff: true });
+        // Membership covers all 5 studios, so no location_slug.
+        trackBookingHandoff({ source, plan: "membership", destination: GLOW_CLUB_SIGNUP_URL });
+      }}
       className={className}
     >
       Join Glow Club

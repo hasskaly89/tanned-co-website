@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { LOCATIONS, bookingUrlFor, type BookingPlan } from "@/lib/locations";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackBookingHandoff, planLabel, destinationLabel } from "@/lib/analytics";
 
 /**
  * Booking button for places where the visitor's studio is not known yet.
@@ -55,7 +55,10 @@ export default function StudioBookButton({
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackEvent("book_now_click", { source, plan, location_slug: loc.slug, destination: href })}
+                  onClick={() => {
+                    trackEvent("book_now_click", { source, plan: planLabel(plan), location_slug: loc.slug, destination: destinationLabel(href), handoff: true });
+                    trackBookingHandoff({ source, plan, location_slug: loc.slug, destination: href });
+                  }}
                   className={`text-center text-sm font-medium rounded-full border px-4 py-2.5 transition-colors ${chip}`}
                 >
                   {loc.shortName}

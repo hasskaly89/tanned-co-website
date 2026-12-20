@@ -5,7 +5,7 @@ import Link from "next/link";
 import { LOCATIONS, bookingUrlFor, type LocationData } from "@/lib/locations";
 import { GLOW_KEY_TITLE } from "@/lib/site";
 import { CASUAL, GLOW_CLUB, GLOW_CLUB_PER_TAN_UNDER, TEN_PACK, formatAud, PRICE_TEXT } from "@/lib/pricing";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackBookingHandoff, planLabel, destinationLabel } from "@/lib/analytics";
 import { CheckIcon } from "@/components/Icons";
 
 function StepHeading({ n, children }: { n: number; children: React.ReactNode }) {
@@ -29,11 +29,19 @@ export default function BookingPicker() {
 
   const book = (plan: "casual" | "tenPack") => {
     if (!studio) return;
+    const destination = bookingUrlFor(studio, plan);
     trackEvent("book_now_click", {
+      source: "book_now_picker",
+      plan: planLabel(plan),
+      location_slug: studio.slug,
+      destination: destinationLabel(destination),
+      handoff: true,
+    });
+    trackBookingHandoff({
       source: "book_now_picker",
       plan,
       location_slug: studio.slug,
-      destination: bookingUrlFor(studio, plan),
+      destination,
     });
   };
 
