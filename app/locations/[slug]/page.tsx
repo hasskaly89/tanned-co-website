@@ -137,7 +137,7 @@ export default async function LocationPage({
       </div>
 
       {/* STUDIO DETAILS + BOOKING */}
-      <section className="py-14 md:py-28">
+      <section className="py-9 md:py-28">
         <div className="max-w-6xl mx-auto px-6">
           <SectionHeading eyebrow="Find us" title={`Tanned Co. ${loc.shortName}.`} />
           <div className="grid md:grid-cols-2 gap-10 items-start">
@@ -238,7 +238,7 @@ export default async function LocationPage({
               <h2 className="display-lg">{`About the ${loc.shortName} studio.`}</h2>
               <div className="mt-6 space-y-4">
                 {loc.about.map((para) => (
-                  <p key={para} className="text-body text-lg leading-relaxed">
+                  <p key={para} className="text-body text-base md:text-lg leading-relaxed">
                     {para}
                   </p>
                 ))}
@@ -253,7 +253,7 @@ export default async function LocationPage({
 
       {/* REVIEWS */}
       {loc.repuWidgetKey && (
-        <section className="py-14 md:py-28 bg-sand">
+        <section className="py-9 md:py-28 bg-sand">
           <div className="max-w-6xl mx-auto px-6">
             <RepuReviews
               widgetKey={loc.showAllStudioReviews ? REPU_HOME_WIDGET_KEY : loc.repuWidgetKey}
@@ -276,7 +276,7 @@ export default async function LocationPage({
       )}
 
       {showGoogleCards && google && (
-        <section className="py-14 md:py-28 bg-sand">
+        <section className="py-9 md:py-28 bg-sand">
           <div className="max-w-6xl mx-auto px-6">
             <SectionHeading
               eyebrow="Google reviews"
@@ -302,7 +302,7 @@ export default async function LocationPage({
       )}
 
       {/* HOW IT WORKS */}
-      <section className="py-14 md:py-28">
+      <section className="py-9 md:py-28">
         <div className="max-w-6xl mx-auto px-6">
           <SectionHeading eyebrow="Super simple" title="How it works." />
           <ol className="grid md:grid-cols-3 gap-x-10 gap-y-10">
@@ -324,7 +324,7 @@ export default async function LocationPage({
       <SupportBlock className="bg-sand" />
 
       {/* FEATURES */}
-      <section className="py-14 md:py-28">
+      <section className="py-9 md:py-28">
         <div className="max-w-6xl mx-auto px-6">
           <SectionHeading eyebrow="Why Tanned Co." title="What makes us different." />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 swipe-row" style={{ ["--swipe-w" as string]: "80%" }}>

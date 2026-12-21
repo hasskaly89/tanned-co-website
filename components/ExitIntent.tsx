@@ -15,9 +15,10 @@ const SESSION_KEY = "tannedco_exit_shown";
 const DESKTOP_QUERY = "(min-width: 768px)";
 const DESKTOP_DELAY_MS = 5000; // as before 11 Oct (commit 0246f35 removed it)
 const MOBILE_DELAY_MS = 8000;
-// Phones: no auto-open on these routes (booking/contact/legal), nor on studio
-// pages, which have the inline claim form.
-const MOBILE_EXCLUDED = ["/book-now", "/contact", "/franchise", "/privacy-policy", "/terms"];
+// Phones: no auto-open on these routes (booking/contact/legal/pricing), nor on
+// studio pages, which have the inline claim form. /pricing is here because the
+// popup landed on top of the prices while they were being compared.
+const MOBILE_EXCLUDED = ["/book-now", "/contact", "/franchise", "/privacy-policy", "/terms", "/pricing"];
 
 type Trigger = "click" | "auto_desktop" | "auto_mobile";
 

@@ -11,12 +11,14 @@ export default function StudioStrip() {
           <h2 id="studio-strip-title" className="eyebrow">Choose your studio</h2>
           <p className="text-sm text-muted">{LOCATIONS.length} Sydney studios. Open 7 days, 6am to midnight.</p>
         </div>
-        <ul className="grid md:grid-cols-3 lg:grid-cols-5 gap-3 swipe-row" style={{ ["--swipe-w" as string]: "46%" }}>
+        {/* Phones: two columns, so all 5 studios are on screen with no swiping.
+            The last one sits on its own row, which reads fine and beats hiding it. */}
+        <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 md:gap-3">
           {LOCATIONS.map((loc) => (
             <li key={loc.slug}>
               <Link
                 href={`/locations/${loc.slug}`}
-                className="group flex h-full items-center justify-between gap-3 rounded-2xl border border-line bg-white px-4 py-4 hover:border-bronze transition-colors"
+                className="group flex h-full items-center justify-between gap-3 rounded-2xl border border-line bg-white px-3.5 py-3 sm:px-4 sm:py-4 hover:border-bronze transition-colors"
               >
                 <span className="min-w-0">
                   <span className="block font-display font-medium uppercase tracking-[0.08em] text-[15px] leading-tight text-ink">
@@ -24,7 +26,8 @@ export default function StudioStrip() {
                   </span>
                   <span className="block text-xs text-muted mt-1 leading-snug">{loc.address}</span>
                 </span>
-                <ArrowIcon className="w-4 h-4 text-bronze shrink-0 transition-transform group-hover:translate-x-0.5" />
+                {/* Hidden on phones: in a two-column row the name and address need the width. */}
+                <ArrowIcon className="hidden sm:block w-4 h-4 text-bronze shrink-0 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </li>
           ))}

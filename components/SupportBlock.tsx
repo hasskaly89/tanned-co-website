@@ -38,12 +38,12 @@ const items: { title: string; body: React.ReactNode }[] = [
 
 export default function SupportBlock({ className = "bg-sand" }: { className?: string }) {
   return (
-    <section className={`py-14 md:py-28 ${className}`}>
+    <section className={`py-9 md:py-28 ${className}`}>
       <div className="max-w-6xl mx-auto px-6">
         <div className="max-w-2xl mb-8 md:mb-12">
           <p className="eyebrow mb-4">Help when you need it</p>
           <h2 className="display-lg mb-5">Guided, with help a call away.</h2>
-          <p className="text-body text-lg leading-relaxed">
+          <p className="text-body text-base md:text-lg leading-relaxed">
             There are no staff in the room. Instead, the booth talks you through every step, and our team is a phone
             call away while the studios are open.
           </p>

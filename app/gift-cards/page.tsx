@@ -27,7 +27,7 @@ export default function GiftCardsPage() {
         <div>
           <p className="eyebrow mb-4">Gift cards</p>
           <h1 className="display-xl">Gift a tan.</h1>
-          <p className="text-body text-lg leading-relaxed mt-6">
+          <p className="text-body text-base md:text-lg leading-relaxed mt-6">
             Tanned Co. gift cards are bought online in our booking portal.
           </p>
           <a href={GIFT_CARDS.shopUrl} target="_blank" rel="noopener noreferrer" className="btn btn-dark mt-8">

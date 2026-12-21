@@ -73,12 +73,12 @@ export default function About() {
       />
 
       {/* FOUNDER STORY */}
-      <section className="py-14 md:py-28">
+      <section className="py-9 md:py-28">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
           <div>
             <p className="eyebrow mb-4">Meet Paige Cook, founder</p>
             <h2 className="display-lg mb-7">The story behind Tanned Co.</h2>
-            <div className="space-y-5 text-body text-lg leading-relaxed">
+            <div className="space-y-5 text-body text-base md:text-lg leading-relaxed">
               <p>
                 Tanned Co. was born from my background as a skin therapist, where I saw firsthand the long-term
                 damage the sun can do to your skin. As a mum of three, I needed a spray tan solution that was
@@ -108,7 +108,7 @@ export default function About() {
 
       {/* STATS */}
       <section className="bg-sand border-y border-line">
-        <dl className="max-w-6xl mx-auto px-6 py-14 grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 text-center">
+        <dl className="max-w-6xl mx-auto px-6 py-9 md:py-14 grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 text-center">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse gap-2">
               <dt className="text-sm font-medium text-body">{s.label}</dt>
@@ -119,7 +119,7 @@ export default function About() {
       </section>
 
       {/* MISSION */}
-      <section className="py-14 md:py-28">
+      <section className="py-9 md:py-28">
         <div className="max-w-6xl mx-auto px-6">
           <SectionHeading
             eyebrow="Our mission"
@@ -139,7 +139,7 @@ export default function About() {
       </section>
 
       {/* BOOTHS */}
-      <section className="py-14 md:py-28 bg-sand">
+      <section className="py-9 md:py-28 bg-sand">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
           <div className="relative rounded-[28px] overflow-hidden aspect-[4/5]">
             <Image
@@ -153,7 +153,7 @@ export default function About() {
           <div>
             <p className="eyebrow mb-4">The technology</p>
             <h2 className="display-lg mb-6">Purpose-built tanning booths.</h2>
-            <p className="text-body text-lg leading-relaxed mb-8">
+            <p className="text-body text-base md:text-lg leading-relaxed mb-8">
               Our VersaSpa Pro booths are made for automated spray tanning. Every session is guided, heated and
               self-cleaning, and designed to give a consistent, even result.
             </p>

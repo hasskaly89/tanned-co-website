@@ -45,11 +45,11 @@ export default function FranchisePage() {
         <div>
           <p className="eyebrow mb-4">Franchise opportunities</p>
           <h1 className="display-xl">Own a Tanned Co. studio.</h1>
-          <p className="text-body text-lg leading-relaxed mt-6">
+          <p className="text-body text-base md:text-lg leading-relaxed mt-6">
             Tanned Co. is private, automated spray tanning, with {studiosText}. Now we&apos;re franchising across
             Australia.
           </p>
-          <p className="text-body text-lg leading-relaxed mt-4">
+          <p className="text-body text-base md:text-lg leading-relaxed mt-4">
             We&apos;re looking for people who get the brand, are happy to follow the Tanned Co. system and want
             to build something in their local area. You don&apos;t need to be a tanning expert. Spray tanning is for
             everyone, and so is owning a studio.
@@ -68,12 +68,12 @@ export default function FranchisePage() {
         </div>
       </header>
 
-      <section id="enquire" className="py-14 md:py-28 bg-sand scroll-mt-20">
+      <section id="enquire" className="py-9 md:py-28 bg-sand scroll-mt-20">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-[1fr_1.1fr] gap-14 md:gap-20 items-start">
           <div>
             <p className="eyebrow mb-4">Enquire</p>
             <h2 className="display-lg mb-6">Let&apos;s talk about your area.</h2>
-            <p className="text-body text-lg leading-relaxed mb-8">
+            <p className="text-body text-base md:text-lg leading-relaxed mb-8">
               Tell us where you&apos;d like to open and when.
               {FRANCHISE_SHOW_HASS_MOBILE && ` Or contact ${FRANCHISE_CONTACT.name}, ${FRANCHISE_CONTACT.role}, directly.`}
             </p>

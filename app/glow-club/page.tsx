@@ -89,7 +89,7 @@ export default function GlowClub() {
       </PageHero>
 
       {/* MEMBERSHIP + PERKS */}
-      <section className="py-14 md:py-28 bg-sand">
+      <section className="py-9 md:py-28 bg-sand">
         <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-[minmax(0,420px)_1fr] gap-12 lg:gap-20 items-start">
           <div className="bg-espresso text-white rounded-[28px] p-8 md:p-10 shadow-xl lg:sticky lg:top-28">
             <div className="flex items-center justify-between gap-3 mb-5">
@@ -121,7 +121,7 @@ export default function GlowClub() {
           <div>
             <p className="eyebrow mb-4">The good stuff</p>
             <h2 className="display-lg mb-5">Founding member perks.</h2>
-            <p className="text-body text-lg leading-relaxed mb-10 max-w-xl">
+            <p className="text-body text-base md:text-lg leading-relaxed mb-10 max-w-xl">
               Early Glow Club members get founding status, and these perks come with it.
             </p>
             <dl className="grid sm:grid-cols-2 gap-x-10">
@@ -143,7 +143,7 @@ export default function GlowClub() {
 
       <TrustBadges />
 
-      <section className="py-14 md:py-28">
+      <section className="py-9 md:py-28">
         <div className="max-w-3xl mx-auto px-6">
           <SectionHeading eyebrow="Membership questions" title="Common questions." />
           <FaqAccordion items={glowClubFaqs} />

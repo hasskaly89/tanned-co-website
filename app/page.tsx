@@ -86,12 +86,12 @@ export default function Home() {
       <BoothVideo />
 
       {/* WHY TANNED CO */}
-      <section className="py-14 md:py-28">
+      <section className="py-9 md:py-28">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
           <div>
             <p className="eyebrow mb-4">Sydney&apos;s first automated spray tan studio</p>
             <h2 className="display-lg mb-6">A calm, private tan in minutes.</h2>
-            <p className="text-body text-lg leading-relaxed mb-8">
+            <p className="text-body text-base md:text-lg leading-relaxed mb-8">
               Book a time, let yourself in and tan in your own heated VersaSpa Pro booth. The booth senses your
               height and voice prompts guide you through four positions for an even, natural-looking result.
             </p>
@@ -122,7 +122,7 @@ export default function Home() {
       </section>
 
       {/* REAL RESULTS */}
-      <section className="py-14 md:py-28 bg-sand">
+      <section className="py-9 md:py-28 bg-sand">
         <div className="max-w-6xl mx-auto px-6">
           <SectionHeading
             eyebrow="Real results"
@@ -144,7 +144,7 @@ export default function Home() {
               </figure>
             ))}
           </div>
-          <div className="text-center mt-12">
+          <div className="text-center mt-5 md:mt-12">
             <p className="text-xs text-muted md:hidden">Swipe for more results</p>
             <Link href="/book-now" className="btn btn-dark max-md:hidden">{PRICE_TEXT.bookTan}</Link>
           </div>
@@ -152,7 +152,7 @@ export default function Home() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="py-14 md:py-28">
+      <section className="py-9 md:py-28">
         <div className="max-w-6xl mx-auto px-6">
           <SectionHeading eyebrow="The process" title="Four simple steps." />
           <div className="grid lg:grid-cols-[1fr_340px] gap-12 lg:gap-14 items-start">
@@ -197,7 +197,7 @@ export default function Home() {
       <SupportBlock />
 
       {/* PRICING */}
-      <section className="py-14 md:py-28">
+      <section className="py-9 md:py-28">
         <div className="max-w-6xl mx-auto px-6">
           <SectionHeading
             eyebrow="Simple pricing"
@@ -209,7 +209,7 @@ export default function Home() {
               </>
             }
           />
-          <PricingPlans source="home_pricing" mobileSwipe />
+          <PricingPlans source="home_pricing" />
           <p className="text-center mt-8">
             <OfferButton source="home_pricing" className="text-link cursor-pointer">
               First visit? Get {FIRST_TIMER_OFFER.headline}
@@ -222,12 +222,12 @@ export default function Home() {
       <GoogleReviews className="bg-sand" />
 
       {/* STUDIOS + CLOSING CTA */}
-      <section className="bg-espresso text-white py-14 md:py-28">
+      <section className="bg-espresso text-white py-9 md:py-28">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-14 md:gap-24 items-center">
           <div>
             <p className="eyebrow-light mb-4">Five studios. Open 7 days.</p>
             <h2 className="display-xl">Ready when you are.</h2>
-            <p className="text-on-dark text-lg leading-relaxed mt-6 max-w-md">
+            <p className="text-on-dark text-base md:text-lg leading-relaxed mt-6 max-w-md">
               Book in under a minute. First visit? Get {FIRST_TIMER_OFFER.headline}.
             </p>
             <div className="flex flex-wrap gap-3 mt-9">

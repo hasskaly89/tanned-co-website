@@ -18,7 +18,7 @@ export default function NotFound() {
       <div className="flex-1 max-w-3xl w-full mx-auto px-6 pt-32 pb-20 md:pt-44 md:pb-32">
         <p className="eyebrow mb-4">Page not found</p>
         <h1 className="display-xl">We can&apos;t find that page.</h1>
-        <p className="text-body text-lg leading-relaxed mt-6">
+        <p className="text-body text-base md:text-lg leading-relaxed mt-6">
           The link may be old or mistyped. Head back to the home page or book your next tan.
         </p>
         <div className="flex flex-wrap gap-4 mt-10">

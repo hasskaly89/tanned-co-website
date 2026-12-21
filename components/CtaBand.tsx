@@ -18,11 +18,11 @@ export default function CtaBand({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="bg-espresso text-white py-14 md:py-28">
+    <section className="bg-espresso text-white py-9 md:py-28">
       <div className="max-w-3xl mx-auto px-6 text-center">
         <p className="eyebrow-light mb-4">{eyebrow}</p>
         <h2 className="display-lg">{title}</h2>
-        <p className="text-on-dark text-lg leading-relaxed mt-5 max-w-xl mx-auto">{text}</p>
+        <p className="text-on-dark text-base md:text-lg leading-relaxed mt-5 max-w-xl mx-auto">{text}</p>
         <div className="flex flex-wrap items-center justify-center gap-3 mt-9">
           {children ?? (
             <>

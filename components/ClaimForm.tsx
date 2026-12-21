@@ -69,7 +69,7 @@ export default function ClaimForm({ location }: { location: string }) {
           <div>
             <p className="eyebrow-light mb-4">First time? This one&apos;s on us (well, 10% of it).</p>
             <h2 className="display-lg mb-5">{FIRST_TIMER_OFFER.headline}.</h2>
-            <p className="text-on-dark text-lg leading-relaxed mb-8">
+            <p className="text-on-dark text-base md:text-lg leading-relaxed mb-8">
               Private, automated spray tanning in {BOOTH_TIME}. Just you in the room.
             </p>
             <ul className="space-y-3">
