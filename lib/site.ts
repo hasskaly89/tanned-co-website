@@ -118,14 +118,25 @@ export const LEGAL_ENTITY: { name: string; abn: string } | null = {
 /**
  * Gift vouchers are bought in the GymMaster Club Shop (online voucher purchase and
  * non-member shopping are on; checked by Chief of Staff, 11 Oct 2026). Expiry is 3 years
- * per the GymMaster admin setting (changed by Paige Cook, 31 Jul 2026); vouchers can be
- * used as payment when booking.
- * Pending Hass confirmation. No voucher amounts on the site.
+ * per the GymMaster admin setting (changed by Paige Cook, 31 Jul 2026), and the voucher
+ * page states it too; vouchers can be used as payment when booking.
+ *
+ * shopUrl must keep the /club ending. Plain /portal/shop opens a New Member or Current
+ * Member gate, and the New Member path asks for name, email and phone before a voucher
+ * is ever shown, so buyers gave up and rang the studios instead (Paige, 21 Dec 2026).
+ * The /club path goes straight to the studio picker and then to the voucher.
+ *
+ * Amounts approved for the site by Hass, 21 Dec 2026. The $39 and $360 vouchers are the
+ * casual tan and the 10 pack, so pages read those from lib/pricing.ts and never retype
+ * them here. roundAmount is the only voucher with no matching product.
  */
 export const GIFT_CARDS = {
-  shopUrl: "https://tannedco.gymmasteronline.com/portal/shop",
-  steps: "Choose New Member, add your details and studio, then pick the gift voucher.",
+  shopUrl: "https://tannedco.gymmasteronline.com/portal/shop/club",
+  steps: "Pick a studio, choose an amount, then pay by card.",
+  /** The checkout asks this, so the site can promise it. */
+  delivery: "At checkout you choose whether the voucher is emailed to you or straight to the person you are gifting.",
   terms: "Valid for 3 years from purchase. Enter your code when you book online.",
+  roundAmount: 100,
 } as const;
 
 export const APP_LINKS = {

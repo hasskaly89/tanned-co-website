@@ -228,6 +228,27 @@ export default function Home() {
         </div>
       </section>
 
+      {/* GIFT CARDS
+          Gift cards were linked from the footer only until 21 Dec 2026, so people rang
+          the studios rather than find them. This band catches anyone who has just read
+          the prices, which is when gifting one occurs to you. */}
+      <section className="pb-9 md:pb-28">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="bg-espresso text-white rounded-3xl p-6 md:p-10 flex flex-col md:flex-row md:items-center gap-4 md:gap-10">
+            <div className="md:flex-1">
+              <p className="eyebrow-light mb-2">Gift cards</p>
+              <h2 className="display-md">Give someone a tan.</h2>
+              <p className="text-on-dark text-base md:text-lg leading-relaxed mt-2.5">
+                From {formatAud(CASUAL.price)}, valid 3 years, emailed straight to them.
+              </p>
+            </div>
+            <Link href="/gift-cards" className="btn btn-light shrink-0 max-sm:w-full text-center">
+              Buy a gift card
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* REVIEWS */}
       <GoogleReviews className="bg-sand" />
 

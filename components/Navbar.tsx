@@ -11,6 +11,9 @@ const navLinks = [
   { label: "How it works", href: "/how-it-works" },
   { label: "Pricing", href: "/pricing" },
   { label: "Glow Club", href: "/glow-club" },
+  // Sits with the other things you can buy. Was footer only until 21 Dec 2026, which
+  // is a long way down for a present someone is trying to buy today.
+  { label: "Gift cards", href: "/gift-cards" },
   { label: "Locations", href: "/locations" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
