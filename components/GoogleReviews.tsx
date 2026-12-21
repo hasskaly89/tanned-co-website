@@ -31,9 +31,9 @@ export default function GoogleReviews({ className = "bg-cream" }: { className?: 
   return (
     <section className={`py-9 md:py-28 ${className}`}>
       <div className="max-w-6xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12 md:mb-16">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 md:gap-8 mb-6 md:mb-16">
           <div className="max-w-xl">
-            <p className="eyebrow mb-4">What clients are saying</p>
+            <p className="eyebrow mb-3 md:mb-4">What clients are saying</p>
             <h2 className="display-lg">Real glows, real reviews.</h2>
           </div>
           {live && (
@@ -57,8 +57,8 @@ export default function GoogleReviews({ className = "bg-cream" }: { className?: 
 
         <RepuReviews />
 
-        <div className="text-center mt-10">
-          <p className="eyebrow mb-4">Read our reviews on Google</p>
+        <div className="text-center mt-6 md:mt-10">
+          <p className="eyebrow mb-3 md:mb-4">Read our reviews on Google</p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {links.map((s) => (
               <a key={s.slug} href={s.url} target="_blank" rel="noopener noreferrer" className="text-link">

@@ -91,11 +91,16 @@ export default function Home() {
           <div>
             <p className="eyebrow mb-4">Sydney&apos;s first automated spray tan studio</p>
             <h2 className="display-lg mb-6">A calm, private tan in minutes.</h2>
-            <p className="text-body text-base md:text-lg leading-relaxed mb-8">
-              Book a time, let yourself in and tan in your own heated VersaSpa Pro booth. The booth senses your
-              height and voice prompts guide you through four positions for an even, natural-looking result.
+            {/* Phones stop after the first sentence: the booth and the four positions
+                are spelled out again in step 03 below and on /how-it-works. */}
+            <p className="text-body text-base md:text-lg leading-relaxed mb-5 md:mb-8">
+              Book a time, let yourself in and tan in your own heated VersaSpa Pro booth.{" "}
+              <span className="max-md:hidden">
+                The booth senses your height and voice prompts guide you through four positions for an even,
+                natural-looking result.
+              </span>
             </p>
-            <ul className="space-y-3.5 mb-9">
+            <ul className="space-y-3 md:space-y-3.5 mb-6 md:mb-9">
               {whyPoints.map((p) => (
                 <li key={p} className="flex items-start gap-3 font-medium">
                   <CheckIcon className="w-4 h-4 mt-1.5 text-bronze shrink-0" />
@@ -122,6 +127,8 @@ export default function Home() {
       </section>
 
       {/* REAL RESULTS */}
+      {/* The "results vary" half of the intro stays on every screen: it is the
+          disclaimer for the before and after photos under it. */}
       <section className="py-9 md:py-28 bg-sand">
         <div className="max-w-6xl mx-auto px-6">
           <SectionHeading
@@ -137,9 +144,10 @@ export default function Home() {
                   <span aria-hidden="true" className="absolute top-3 left-3 rounded-full bg-espresso/80 text-white text-[11px] font-semibold uppercase tracking-[0.14em] px-3 py-1.5">Before</span>
                   <span aria-hidden="true" className="absolute top-3 right-3 rounded-full bg-espresso/80 text-white text-[11px] font-semibold uppercase tracking-[0.14em] px-3 py-1.5">After</span>
                 </div>
-                <figcaption className="text-center mt-4">
+                <figcaption className="text-center mt-3 md:mt-4">
                   <span className="eyebrow block">Shade: {r.shade} <span className="ml-2">Depth: {r.depth}</span></span>
-                  <span className="block text-xs text-muted mt-1.5">One session, before and after</span>
+                  {/* Hidden on phones: it repeats the section title directly above. */}
+                  <span className="max-md:hidden block text-xs text-muted mt-1.5">One session, before and after</span>
                 </figcaption>
               </figure>
             ))}
@@ -181,7 +189,7 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 mt-8 md:mt-12">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 mt-5 md:mt-12">
             <Link href="/how-it-works" className="btn btn-outline">Read the full guide</Link>
             <Link href="/faq" className="text-link">First time? Read the FAQ</Link>
           </div>
@@ -204,13 +212,15 @@ export default function Home() {
             title="Pick how you pay."
             intro={
               <>
-                Upfront prices. Every session includes your own private room and your choice of shade. Spray tanning is for everyone. Read the{" "}
-                <Link href="/terms" className="text-link">purchase terms</Link>.
+                Upfront prices. Every session includes your own private room and your choice of shade.{" "}
+                {/* Phones drop the aside and keep the terms link, which has to stay. */}
+                <span className="max-md:hidden">Spray tanning is for everyone. </span>
+                Read the <Link href="/terms" className="text-link">purchase terms</Link>.
               </>
             }
           />
           <PricingPlans source="home_pricing" />
-          <p className="text-center mt-8">
+          <p className="text-center mt-5 md:mt-8">
             <OfferButton source="home_pricing" className="text-link cursor-pointer">
               First visit? Get {FIRST_TIMER_OFFER.headline}
             </OfferButton>
@@ -225,19 +235,20 @@ export default function Home() {
       <section className="bg-espresso text-white py-9 md:py-28">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-14 md:gap-24 items-center">
           <div>
-            <p className="eyebrow-light mb-4">Five studios. Open 7 days.</p>
+            <p className="eyebrow-light mb-3 md:mb-4">Five studios. Open 7 days.</p>
             <h2 className="display-xl">Ready when you are.</h2>
-            <p className="text-on-dark text-base md:text-lg leading-relaxed mt-6 max-w-md">
+            <p className="text-on-dark text-base md:text-lg leading-relaxed mt-3 md:mt-6 max-w-md">
               Book in under a minute. First visit? Get {FIRST_TIMER_OFFER.headline}.
             </p>
-            <div className="flex flex-wrap gap-3 mt-9">
+            <div className="flex flex-wrap gap-3 mt-6 md:mt-9">
               {/* Phones already have the sticky Book bar */}
               <Link href="/book-now" className="btn btn-light max-md:hidden">{PRICE_TEXT.bookTan}</Link>
               <OfferButton source="home_closing" className="btn btn-outline-light">
                 Get my 10% code
               </OfferButton>
             </div>
-            <p className="text-on-dark-muted text-sm mt-10">
+            {/* The mobile way in to franchising, now the top strip is desktop only. */}
+            <p className="text-on-dark-muted text-sm mt-6 md:mt-10">
               Want to own a Tanned Co. studio?{" "}
               <Link href="/franchise" className="underline hover:text-white transition-colors">Franchise opportunities are open</Link>.
             </p>
